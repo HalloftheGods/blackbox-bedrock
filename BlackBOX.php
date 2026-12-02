@@ -58,6 +58,14 @@ require_once __DIR__ . '/admin/class-blackbox-admin.php';
 require_once __DIR__ . '/public/PublicFace.php';
 require_once __DIR__ . '/error/Error.php';
 
+// Per-site overrides for network-wide plugin settings (Turnstile keys for Defender).
+// The old standalone mu-plugin defines the same hooks and menu. While it still exists on disk, leave
+// it in charge so nothing is registered twice; delete that file to switch to this module.
+if ( ! file_exists( WPMU_PLUGIN_DIR . '/per-site-turnstile-keys.php' ) ) {
+	require_once __DIR__ . '/includes/PerSite/TurnstileKeys.php';
+	\BlackBOX\PerSite\TurnstileKeys::boot();
+}
+
 // Initialize
 new \BlackBOX\Admin();
 new \BlackBOX\PublicFace();

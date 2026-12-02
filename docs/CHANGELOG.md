@@ -2,6 +2,11 @@
 
 All notable changes to the BlackBOX Bedrock submodule will be documented in this file.
 
+## [2026-12-01]
+
+### Changed
+- Folded the standalone `per-site-turnstile-keys.php` mu-plugin into Bedrock as `includes/PerSite/TurnstileKeys.php` (`BlackBOX\PerSite\TurnstileKeys`). Same Defender option, same stored map (`xophz_turnstile_site_keys`) and same Network Admin page, so no data moves. While the old file still exists in `mu-plugins/`, Bedrock leaves it in charge; delete that file to switch over.
+
 ## [2026-11-22]
 
 ### Added
