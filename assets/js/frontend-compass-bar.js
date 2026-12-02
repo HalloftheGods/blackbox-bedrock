@@ -17,6 +17,8 @@
     tools: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
     bell: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
     grid: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    puzzle: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>',
   };
 
   const STYLES = `
@@ -47,13 +49,23 @@
     .bb-flyout { position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100vw - 28px)); max-height: min(74vh, 620px); display: flex; flex-direction: column; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); border-top-color: transparent; overflow: hidden; background: radial-gradient(ellipse 70% 42% at 32% 100%, rgba(98, 201, 255, 0.22) 0%, transparent 72%), radial-gradient(ellipse 70% 42% at 68% 100%, rgba(167, 120, 255, 0.2) 0%, transparent 72%), linear-gradient(180deg, rgba(16, 30, 52, 0.92) 0%, rgba(10, 18, 34, 0.94) 55%, rgba(14, 28, 48, 0.92) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08); z-index: 999994; opacity: 0; transform: translateY(10px) scale(0.98); pointer-events: none; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0, 0, 1); }
     .bb-flyout::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0%, rgba(98, 201, 255, 0.75) 25%, rgba(167, 120, 255, 0.65) 75%, rgba(255, 255, 255, 0.14) 100%); box-shadow: 0 0 10px rgba(98, 201, 255, 0.4); pointer-events: none; z-index: 2; }
     .bb-flyout.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-    .bb-flyout--apps { width: min(340px, calc(100vw - 28px)); right: auto; left: 50%; transform: translate(-50%, 10px) scale(0.98); }
-    .bb-flyout--apps.is-open { transform: translate(-50%, 0) scale(1); }
+    .bb-flyout--apps { width: min(880px, 90vw); max-width: min(880px, 90vw); max-height: min(680px, calc(100dvh - 88px)); right: auto; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); border-radius: 14px 14px 0 0; border-top: none; border-bottom: none; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08); background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(10, 22, 44, 0.95) 0%, transparent 85%), radial-gradient(ellipse 60% 40% at 20% 0%, rgba(20, 48, 88, 0.75) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 80% 0%, rgba(48, 24, 76, 0.7) 0%, transparent 70%), radial-gradient(ellipse 70% 42% at 32% 100%, rgba(98, 201, 255, 0.26) 0%, transparent 72%), radial-gradient(ellipse 70% 42% at 68% 100%, rgba(167, 120, 255, 0.24) 0%, transparent 72%), linear-gradient(180deg, rgba(8, 14, 26, 0.88) 0%, rgba(10, 18, 32, 0.72) 45%, rgba(6, 12, 22, 0.85) 100%); transform: translate(-50%, 100%); transition: transform 0.28s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease; }
+    .bb-flyout--apps.is-open { transform: translate(-50%, 0); transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease; }
     .bb-flyout-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .bb-apps-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-    .bb-apps-title-stack { display: flex; flex-direction: column; gap: 2px; }
-    .bb-apps-title { font-size: 14px; font-weight: 700; color: #f0f7ff; }
-    .bb-apps-subtitle { font-size: 11px; color: rgba(210, 228, 246, 0.6); }
+    .bb-sheet-handle-row { display: flex; justify-content: center; padding: 12px 0 4px; }
+    .bb-sheet-handle { appearance: none; border: 0; width: 42px; height: 4px; border-radius: 9999px; cursor: pointer; background: rgba(255, 255, 255, 0.24); transition: background-color 0.2s ease, transform 0.2s ease; }
+    .bb-sheet-handle:hover { background: rgba(255, 255, 255, 0.45); transform: scaleX(1.08); }
+    .bb-sheet-header { position: relative; display: flex; align-items: center; justify-content: center; padding: 4px 24px 12px; min-height: 54px; }
+    .bb-sheet-compass-icon { position: absolute; left: 16px; top: 0; bottom: 0; margin: auto 0; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; color: #62c9ff; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .bb-sheet-compass-icon:hover { transform: scale(1.08); border-color: rgba(98, 201, 255, 0.55); }
+    .bb-sheet-compass-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bb-sheet-title-stack { display: flex; flex-direction: column; align-items: center; padding: 0 48px; max-width: 100%; }
+    .bb-sheet-title { font-family: "Oxanium", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: 0.02em; color: #ffffff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8), 0 0 16px rgba(98, 201, 255, 0.4); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bb-sheet-subtitle { font-size: 0.78rem; line-height: 1.3; color: rgba(220, 238, 255, 0.9); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 12px; }
+    .bb-sheet-close-btn { appearance: none; position: absolute; right: 16px; top: 0; bottom: 0; margin: auto 0; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: rgba(215, 232, 248, 0.72); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+    .bb-sheet-close-btn:hover { background: rgba(98, 201, 255, 0.2); border-color: rgba(98, 201, 255, 0.45); color: #ffffff; }
+    .bb-sheet-close-btn:active { transform: scale(0.94); }
+    .bb-sheet-body { container-type: inline-size; overflow-y: auto; overflow-x: hidden; padding: 8px 16px 20px; flex: 1 1 auto; min-height: 220px; scrollbar-width: thin; scrollbar-color: rgba(98, 201, 255, 0.3) transparent; }
     .bb-identity { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-decoration: none; color: inherit; padding: 4px 6px; border-radius: 10px; transition: background-color 0.2s ease; }
     .bb-identity:hover { background: rgba(255, 255, 255, 0.06); }
     .bb-header-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(98, 201, 255, 0.4); flex-shrink: 0; }
@@ -84,11 +96,20 @@
     .bb-node-group.is-expanded > .bb-node-row .bb-chevron { transform: rotate(90deg); color: #62c9ff; }
     .bb-sublist { display: none; border-left: 1px solid rgba(98, 201, 255, 0.24); margin: 2px 0 4px 14px; padding-left: 6px; }
     .bb-node-group.is-expanded > .bb-sublist { display: block; }
-    .bb-apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 14px; }
-    .bb-app-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); text-decoration: none; color: #dbeaf9; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
-    .bb-app-card:hover { background: rgba(98, 201, 255, 0.14); border-color: rgba(98, 201, 255, 0.4); color: #62c9ff; transform: translateY(-2px); }
-    .bb-app-avatar { width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, rgba(98, 201, 255, 0.2) 0%, rgba(167, 120, 255, 0.2) 100%); border: 1px solid rgba(98, 201, 255, 0.35); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #62c9ff; }
-    .bb-app-name { font-size: 11px; font-weight: 500; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bb-apps-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 14px; padding: 12px 36px; justify-items: center; }
+    .bb-app-card { width: 100%; min-width: 0; max-width: 108px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: inherit; cursor: pointer; user-select: none; -webkit-touch-callout: none; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .bb-app-card:hover { transform: scale(1.08); }
+    .bb-app-card:hover .bb-app-icon-box { transform: scale(1.12); filter: drop-shadow(0 8px 20px rgba(98, 201, 255, 0.45)); }
+    .bb-app-card:hover .bb-app-name { color: #ffffff; }
+    .bb-app-card:active { transform: scale(0.92); }
+    .bb-app-card:active .bb-app-icon-box { transform: scale(0.92); }
+    .bb-app-icon-box { width: clamp(50px, 11cqw, 74px); height: clamp(50px, 11cqw, 74px); display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease; color: rgba(98, 201, 255, 0.85); }
+    .bb-app-icon-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .bb-app-name { font-size: 0.74rem; font-weight: 500; line-height: 1.2; color: rgba(240, 248, 255, 0.92); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; transition: color 0.2s ease; }
+    @media (max-width: 1023px) { .bb-apps-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (max-width: 819px) { .bb-apps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 782px) { .bb-flyout--apps { border-radius: 26px 26px 0 0; } .bb-sheet-body { padding: 4px 8px 16px; } }
+    @media (max-width: 599px) { .bb-apps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; padding: 8px 28px; } .bb-app-icon-box { width: clamp(58px, 18cqw, 72px); height: clamp(58px, 18cqw, 72px); } }
     .bb-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(4, 10, 20, 0.35); }
     .bb-footer-btn { appearance: none; border: 0; background: transparent; color: rgba(210, 228, 246, 0.7); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 5px 8px; border-radius: 8px; text-decoration: none; cursor: pointer; transition: color 0.16s ease, background-color 0.16s ease; }
     .bb-footer-btn:hover { color: #62c9ff; background: rgba(255, 255, 255, 0.06); }
@@ -164,41 +185,99 @@
     return group;
   }
 
-  function buildAppsFlyout(data) {
+  function createAppIconElement(app) {
+    const iconBox = createEl('div', 'bb-app-icon-box');
+    const hasIconUrl = typeof app.icon === 'string' && app.icon.trim().length > 0;
+    if (!hasIconUrl) {
+      iconBox.innerHTML = ICONS.puzzle;
+      return iconBox;
+    }
+    const img = createEl('img', 'bb-app-icon-img');
+    img.src = app.icon;
+    img.alt = app.title || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const handleImageError = () => {
+      img.remove();
+      iconBox.innerHTML = ICONS.puzzle;
+    };
+    img.addEventListener('error', handleImageError, { once: true });
+    iconBox.appendChild(img);
+    return iconBox;
+  }
+
+  function buildAppsFlyout(data, onClose, signal) {
+    const branding = data.branding || {};
+    const defaultTitle = branding.title || 'My Compass';
+    const defaultSubtitle = branding.subtitle || 'Software Suite';
+    const compassIcon = branding.compassIcon || '';
     const flyout = createEl('div', 'bb-flyout bb-flyout--apps');
     flyout.setAttribute('role', 'dialog');
-    flyout.setAttribute('aria-label', 'Compass Apps');
-    const header = createEl('div', 'bb-apps-header');
-    const titleStack = createEl('div', 'bb-apps-title-stack');
-    titleStack.appendChild(createEl('span', 'bb-apps-title', 'Compass Apps'));
-    titleStack.appendChild(createEl('span', 'bb-apps-subtitle', 'Ecosystem Launch Pad'));
+    flyout.setAttribute('aria-label', defaultTitle);
+    const handleRow = createEl('div', 'bb-sheet-handle-row');
+    const handleBtn = createEl('button', 'bb-sheet-handle');
+    handleBtn.type = 'button';
+    handleBtn.setAttribute('aria-label', 'Close Launch Pad');
+    handleBtn.addEventListener('click', onClose, { signal });
+    handleRow.appendChild(handleBtn);
+    flyout.appendChild(handleRow);
+    const header = createEl('div', 'bb-sheet-header');
+    const compassLink = createEl('a', 'bb-sheet-compass-icon');
+    compassLink.href = data.urls.compass;
+    compassLink.title = defaultTitle;
+    compassLink.setAttribute('aria-label', defaultTitle);
+    if (compassIcon) {
+      const compassImg = createEl('img');
+      compassImg.src = compassIcon;
+      compassImg.alt = defaultTitle;
+      compassImg.addEventListener('error', () => {
+        compassImg.remove();
+        compassLink.innerHTML = ICONS.compass;
+      }, { once: true });
+      compassLink.appendChild(compassImg);
+    } else {
+      compassLink.innerHTML = ICONS.compass;
+    }
+    header.appendChild(compassLink);
+    const titleStack = createEl('div', 'bb-sheet-title-stack');
+    const titleEl = createEl('span', 'bb-sheet-title', defaultTitle);
+    const subtitleEl = createEl('span', 'bb-sheet-subtitle', defaultSubtitle);
+    titleStack.appendChild(titleEl);
+    titleStack.appendChild(subtitleEl);
     header.appendChild(titleStack);
-    const hubLink = createEl('a', 'bb-pill-link bb-pill-link--primary');
-    hubLink.href = data.urls.compass;
-    hubLink.innerHTML = ICONS.compass + '<span>Hub</span>';
-    header.appendChild(hubLink);
+    const closeBtn = createEl('button', 'bb-sheet-close-btn');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close Launch Pad');
+    closeBtn.innerHTML = ICONS.close;
+    closeBtn.addEventListener('click', onClose, { signal });
+    header.appendChild(closeBtn);
     flyout.appendChild(header);
-    const body = createEl('div', 'bb-scroll-body');
+    const body = createEl('div', 'bb-sheet-body');
     const hasApps = Array.isArray(data.apps) && data.apps.length > 0;
-    const appsList = hasApps ? data.apps : [{ title: 'My Compass', url: data.urls.compass }, { title: 'WP Admin', url: data.urls.wpAdmin }];
+    const appsList = hasApps ? data.apps : [{ title: defaultTitle, url: data.urls.compass, icon: compassIcon, description: defaultSubtitle }];
     const grid = createEl('div', 'bb-apps-grid');
+    const restoreHeader = () => {
+      titleEl.textContent = defaultTitle;
+      subtitleEl.textContent = defaultSubtitle;
+    };
+
     appsList.forEach((app) => {
       const card = createEl('a', 'bb-app-card');
       card.href = app.url;
-      const avatar = createEl('div', 'bb-app-avatar');
-      avatar.textContent = (app.title || 'A').charAt(0).toUpperCase();
-      card.appendChild(avatar);
+      card.appendChild(createAppIconElement(app));
       card.appendChild(createEl('span', 'bb-app-name', app.title));
+      const handleEnter = () => {
+        titleEl.textContent = app.title || defaultTitle;
+        subtitleEl.textContent = app.description || defaultSubtitle;
+      };
+      card.addEventListener('mouseenter', handleEnter, { signal });
+      card.addEventListener('focus', handleEnter, { signal });
+      card.addEventListener('mouseleave', restoreHeader, { signal });
+      card.addEventListener('blur', restoreHeader, { signal });
       grid.appendChild(card);
     });
     body.appendChild(grid);
     flyout.appendChild(body);
-    const footer = createEl('div', 'bb-footer');
-    const fullLaunchLink = createEl('a', 'bb-footer-btn');
-    fullLaunchLink.href = data.urls.apps || data.urls.compass;
-    fullLaunchLink.innerHTML = ICONS.apps + '<span>Open Apps in Compass</span>';
-    footer.appendChild(fullLaunchLink);
-    flyout.appendChild(footer);
     return flyout;
   }
 
@@ -312,7 +391,8 @@
     shadow.appendChild(styleEl);
     const backdrop = createEl('div', 'bb-backdrop');
     shadow.appendChild(backdrop);
-    const appsFlyout = buildAppsFlyout(data);
+    let closeAll = () => {};
+    const appsFlyout = buildAppsFlyout(data, () => closeAll(), signal);
     shadow.appendChild(appsFlyout);
     const menuFlyout = buildMyMenuFlyout(data, signal);
     shadow.appendChild(menuFlyout);
@@ -392,7 +472,7 @@
       appsBtn.classList.toggle('is-active', isAppsOpen);
       appsBtn.setAttribute('aria-expanded', String(isAppsOpen));
     };
-    const closeAll = () => {
+    closeAll = () => {
       const hasActivePanel = activePanel !== null;
       if (hasActivePanel) setActivePanel(null);
     };

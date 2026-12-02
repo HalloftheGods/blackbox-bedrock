@@ -436,6 +436,78 @@ class Frontend_Compass_Bar {
 	}
 
 	/**
+	 * Resolve a Compass plugin icon URL, delegating to Xophz_Compass when available.
+	 *
+	 * @param string $plugin_folder
+	 * @param string $text_domain
+	 * @return string
+	 */
+	private function resolve_plugin_icon_url( $plugin_folder, $text_domain = '' ) {
+		if ( class_exists( '\Xophz_Compass' ) && method_exists( '\Xophz_Compass', 'resolve_plugin_icon' ) ) {
+			return \Xophz_Compass::resolve_plugin_icon( $plugin_folder, $text_domain );
+		}
+
+		$folder = trim( (string) $plugin_folder, "/\\ \t\n\r\0\x0B" );
+		if ( '' === $folder ) {
+			return '';
+		}
+
+		$plugin_dir = wp_make_link_relative( plugins_url( $folder ) );
+		$svg_path   = WP_PLUGIN_DIR . '/' . $folder . '/icon.svg';
+		if ( file_exists( $svg_path ) ) {
+			return $plugin_dir . '/icon.svg?v=' . filemtime( $svg_path );
+		}
+		$png_path = WP_PLUGIN_DIR . '/' . $folder . '/icon.png';
+		if ( file_exists( $png_path ) ) {
+			return $plugin_dir . '/icon.png?v=' . filemtime( $png_path );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Ensure each active app has an icon/description and respect the user's saved launcher order.
+	 *
+	 * @param array $apps
+	 * @param int   $user_id
+	 * @return array
+	 */
+	private function prepare_apps_payload( $apps, $user_id ) {
+		if ( empty( $apps ) || ! is_array( $apps ) ) {
+			return [];
+		}
+
+		foreach ( $apps as $index => $app ) {
+			$slug   = isset( $app['slug'] ) ? (string) $app['slug'] : '';
+			$domain = ! empty( $app['textDomain'] ) ? (string) $app['textDomain'] : ( '' !== $slug ? 'xophz-compass-' . $slug : '' );
+			if ( empty( $app['icon'] ) && '' !== $domain ) {
+				$apps[ $index ]['icon'] = $this->resolve_plugin_icon_url( $domain, $domain );
+			}
+			if ( ! isset( $app['description'] ) ) {
+				$apps[ $index ]['description'] = '';
+			}
+			if ( ! isset( $app['textDomain'] ) ) {
+				$apps[ $index ]['textDomain'] = $domain;
+			}
+		}
+
+		$saved_order = get_user_meta( $user_id, '_compass_plugin_order', true );
+		if ( is_array( $saved_order ) && ! empty( $saved_order ) ) {
+			$order_index = array_flip( array_values( $saved_order ) );
+			usort( $apps, function( $a, $b ) use ( $order_index ) {
+				$a_pos = isset( $order_index[ $a['textDomain'] ] ) ? $order_index[ $a['textDomain'] ] : PHP_INT_MAX;
+				$b_pos = isset( $order_index[ $b['textDomain'] ] ) ? $order_index[ $b['textDomain'] ] : PHP_INT_MAX;
+				if ( $a_pos !== $b_pos ) {
+					return $a_pos <=> $b_pos;
+				}
+				return strcasecmp( $a['title'] ?? '', $b['title'] ?? '' );
+			} );
+		}
+
+		return array_values( $apps );
+	}
+
+	/**
 	 * Output the mount container and JSON payload in wp_footer.
 	 */
 	public function render_mount_point() {
@@ -456,6 +528,15 @@ class Frontend_Compass_Bar {
 		if ( class_exists( '\Xophz_Compass' ) && method_exists( '\Xophz_Compass', 'get_active_compass_plugins' ) ) {
 			$active_apps = \Xophz_Compass::get_active_compass_plugins();
 		}
+		$active_apps = $this->prepare_apps_payload( $active_apps, $user->ID );
+
+		$raw_menu_title = class_exists( '\Xophz_Compass_Branding' ) && method_exists( '\Xophz_Compass_Branding', 'get_menu_title' )
+			? \Xophz_Compass_Branding::get_menu_title()
+			: 'My Compass';
+		$branding_title = trim( (string) preg_replace( '/\s+Suite$/i', '', $raw_menu_title ) );
+		if ( '' === $branding_title ) {
+			$branding_title = 'My Compass';
+		}
 
 		$categories = $this->categorize_nodes( $this->harvested_nodes, $this->quick_links['newItems'] ?? [] );
 
@@ -468,6 +549,11 @@ class Frontend_Compass_Bar {
 				'logoutUrl'   => wp_logout_url( home_url( add_query_arg( null, null ) ) ),
 			],
 			'siteName'         => get_bloginfo( 'name' ) ?: 'My Site',
+			'branding'         => [
+				'title'       => $branding_title,
+				'subtitle'    => 'Software Suite',
+				'compassIcon' => $this->resolve_plugin_icon_url( 'xophz-compass', 'xophz-compass' ),
+			],
 			'urls'             => [
 				'compass'      => admin_url( 'admin.php?page=xophz-compass#/' ),
 				'apps'         => admin_url( 'admin.php?page=xophz-compass#/apps' ),
