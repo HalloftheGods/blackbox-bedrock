@@ -66,6 +66,10 @@ if ( ! file_exists( WPMU_PLUGIN_DIR . '/per-site-turnstile-keys.php' ) ) {
 	\BlackBOX\PerSite\TurnstileKeys::boot();
 }
 
+// Network-wide CORS allowlist (replaces the hardcoded header in wp-config.php).
+require_once __DIR__ . '/includes/Network/CorsOrigins.php';
+\BlackBOX\Network\CorsOrigins::boot();
+
 // Initialize
 new \BlackBOX\Admin();
 new \BlackBOX\PublicFace();
