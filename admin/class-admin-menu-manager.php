@@ -18,10 +18,10 @@ class Menu_Manager {
 		'xophz-kitchen-synk/xophz-kitchen-synk.php'                     => 'options-general.php?page=xophz-kitchen-synk',
 		'xophz-thoth-reader-wp/xophz-thoth-reader.php'                 => 'options-general.php?page=xophz-thoth-reader',
 		'xophz-compass-card-vault/xophz-compass-card-vault.php'         => 'options-general.php?page=xophz-compass-card-vault',
-		'xophz-compass-bugnet/xophz-compass-bugnet.php'                 => 'edit.php?post_type=compass_bug&page=bugnet-github-settings',
 
 		// COMPASS SPA Settings Routes
 		'xophz-compass-bomb-bag/xophz-compass-bomb-bag.php'             => 'admin.php?page=xophz-compass#/bomb-bag/settings',
+		'xophz-compass-bugnet/xophz-compass-bugnet.php'                 => 'admin.php?page=xophz-compass#/bugnet/settings',
 		'xophz-compass-bulletin-board/xophz-compass-bulletin-board.php' => 'admin.php?page=xophz-compass#/bulletin-board/settings',
 		'xophz-compass-glowitheflow/xophz-compass-glowitheflow.php'     => 'admin.php?page=xophz-compass#/glowitheflow/settings',
 		'xophz-compass-lead-magnet/xophz-compass-lead-magnet.php'       => 'admin.php?page=xophz-compass#/lead-magnet/settings',
