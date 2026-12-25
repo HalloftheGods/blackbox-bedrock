@@ -87,10 +87,9 @@ class Bar_Toggle {
 			],
 		] );
 
-		// Submenu Option 3: Bedrock Dashboard link
-		$dashboard_url = is_multisite() && is_network_admin()
-			? network_admin_url( 'admin.php?page=blackbox' )
-			: admin_url( 'admin.php?page=blackbox' );
+		// Submenu Option 3: Bedrock Dashboard link.
+		// Menu_Manager registers this page per site only, so Network Admin links to the site's page too.
+		$dashboard_url = admin_url( 'admin.php?page=blackbox-plugins' );
 
 		$wp_admin_bar->add_node( [
 			'id'     => 'blackbox-theme-opt-dashboard',

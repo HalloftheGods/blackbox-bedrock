@@ -2,6 +2,12 @@
 
 All notable changes to the BlackBOX Bedrock submodule will be documented in this file.
 
+## [2026-12-24]
+
+### Fixed
+- The admin bar's Bedrock Dashboard link pointed at `page=blackbox`, which is not registered. It now opens the site-level `blackbox-plugins` page, from Network Admin too.
+- The error screen sent HTTP 503 with `Retry-After` for every `wp_die()`. It now sends the real status code with no-cache headers. `Retry-After`, the "Scheduled Maintenance" title and "Maintenance in progress" are kept for real 503s. Drop-ins that load `error-template.php` directly keep the status and `Retry-After` they set themselves (500 for `php-error.php` and `db-error.php`). Other errors get their own default titles, and the PHP fatal error message no longer claims scheduled maintenance.
+
 ## [2026-12-01]
 
 ### Changed

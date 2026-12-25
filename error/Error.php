@@ -17,7 +17,7 @@ class Error {
 	}
 
 	public function blackbox_error_message( $message, $error ) {
-		return 'We are currently undergoing scheduled maintenance. Please check back shortly.';
+		return 'Something went wrong on our end. Please try again shortly.';
 	}
 
 	public function render_error_template( $message, $title = '', $args = [] ) {
@@ -43,15 +43,27 @@ class Error {
 			$message = '';
 		}
 
-		$is_maintenance = ( $code === 503 || empty( $title ) || $title === 'Scheduled Maintenance' );
-		if ( $is_maintenance && empty( $title ) ) {
-			$title = 'Scheduled Maintenance';
+		if ( empty( $title ) ) {
+			$title = $this->default_title( $code );
 		}
 
 		$badge = ( $code === 404 ) ? '404 - Not Found' : ( ( $code >= 400 && $code < 500 ) ? 'Notice' : 'System Notice' );
-		$status_text = ( $code === 404 ) ? 'Resource not found' : ( ( $code >= 400 && $code < 500 ) ? 'Action halted' : 'Maintenance in progress' );
+		$status_text = ( $code === 404 ) ? 'Resource not found' : ( ( $code >= 400 && $code < 500 ) ? 'Action halted' : ( $code === 503 ? 'Maintenance in progress' : 'Unexpected error' ) );
+
+		// Read by error-template.php.
+		$http_status = $code;
 
 		include __DIR__ . '/error-template.php';
 		die();
+	}
+
+	private function default_title( $code ) {
+		if ( $code === 503 ) {
+			return 'Scheduled Maintenance';
+		}
+		if ( $code === 404 ) {
+			return 'Page Not Found';
+		}
+		return ( $code >= 400 && $code < 500 ) ? 'Request Not Completed' : 'Something Went Wrong';
 	}
 }

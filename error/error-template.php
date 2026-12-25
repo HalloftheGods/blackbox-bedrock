@@ -2,14 +2,25 @@
 /**
  * BlackBOX Custom Error & Maintenance Template
  */
+// Error::render_error_template() sets $http_status. Drop-ins that load this file directly send their
+// own status and Retry-After first, so keep those; with neither, this is a maintenance page.
+if ( ! isset( $http_status ) ) {
+	$sent_status = (int) http_response_code();
+	$http_status = $sent_status >= 400 ? $sent_status : 503;
+}
+
 if ( ! headers_sent() ) {
 	if ( function_exists( 'status_header' ) ) {
-		status_header( 503 );
+		status_header( $http_status );
 	} else {
-		$protocol = isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1';
-		header( "$protocol 503 Service Temporarily Unavailable", true, 503 );
+		http_response_code( $http_status );
 	}
-	header( 'Retry-After: 3600' );
+	if ( function_exists( 'nocache_headers' ) ) {
+		nocache_headers();
+	}
+	if ( 503 === $http_status && false === stripos( implode( "\n", headers_list() ), 'Retry-After:' ) ) {
+		header( 'Retry-After: 3600' );
+	}
 }
 
 $assets_url = defined( 'WPMU_PLUGIN_URL' )
