@@ -2,6 +2,11 @@
 
 All notable changes to the BlackBOX Bedrock submodule will be documented in this file.
 
+## [2026-12-29]
+
+### Fixed
+- `wp-admin` pages opened on `hallofthegods.com` now redirect (302) to `www.hallofthegods.com`. REST URLs always use `www`, so from the bare domain the WPMU DEV login lost its cookies and failed with "Cookie check failed". Form submissions, `admin-ajax.php`, `admin-post.php` and every other domain are left alone (`includes/Network/AdminHostRedirect.php`).
+
 ## [2026-12-01]
 
 ### Changed

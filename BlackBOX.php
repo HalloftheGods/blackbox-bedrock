@@ -70,6 +70,13 @@ if ( ! file_exists( WPMU_PLUGIN_DIR . '/per-site-turnstile-keys.php' ) ) {
 require_once __DIR__ . '/includes/Network/CorsOrigins.php';
 \BlackBOX\Network\CorsOrigins::boot();
 
+// Keep hallofthegods.com wp-admin pages on www, the host REST calls use.
+// Optional on purpose: a half-finished deploy must not take the whole network down.
+if ( is_readable( __DIR__ . '/includes/Network/AdminHostRedirect.php' ) ) {
+	require_once __DIR__ . '/includes/Network/AdminHostRedirect.php';
+	\BlackBOX\Network\AdminHostRedirect::boot();
+}
+
 // Initialize
 new \BlackBOX\Admin();
 new \BlackBOX\PublicFace();
