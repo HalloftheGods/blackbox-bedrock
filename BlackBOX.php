@@ -12,7 +12,7 @@
  * 
  * Plugin Name: BlackBOX Bedrock
  * Description: The modular bedrock foundation for the My Compass/YouMeOS Experience Engine.
- * Version:           26.12.16
+ * Version:           26.12.29-1316
  * Author:      Hall of the Gods, Inc.
  * Author URI:  https://www.hallofthegods.com/
  * Plugin URI:  https://github.com/HalloftheGods/blackbox-bedrock
@@ -69,6 +69,13 @@ if ( ! file_exists( WPMU_PLUGIN_DIR . '/per-site-turnstile-keys.php' ) ) {
 // Network-wide CORS allowlist (replaces the hardcoded header in wp-config.php).
 require_once __DIR__ . '/includes/Network/CorsOrigins.php';
 \BlackBOX\Network\CorsOrigins::boot();
+
+// Keep hallofthegods.com wp-admin pages on www, the host REST calls use.
+// Optional on purpose: a half-finished deploy must not take the whole network down.
+if ( is_readable( __DIR__ . '/includes/Network/AdminHostRedirect.php' ) ) {
+	require_once __DIR__ . '/includes/Network/AdminHostRedirect.php';
+	\BlackBOX\Network\AdminHostRedirect::boot();
+}
 
 // Initialize
 new \BlackBOX\Admin();
